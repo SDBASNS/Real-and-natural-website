@@ -1,0 +1,2 @@
+@model CheckoutInput
+<section class="wrap narrow"><h1>Checkout</h1><p>Cash on delivery (development only). Shipping and tax configuration must be completed before launch.</p><form method="post"><div asp-validation-summary="All"></div><label>Name<input asp-for="Name"></label><label>Email<input asp-for="Email"></label><label>Phone<input asp-for="Phone"></label><label>Address<textarea asp-for="Address"></textarea></label><button>Place order</button></form></section>

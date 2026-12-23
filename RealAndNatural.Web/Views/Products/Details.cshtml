@@ -1,0 +1,2 @@
+@model Product
+<section class="wrap detail"><img src="@Model.ImageUrl" alt="@Model.Name"><div><h1>@Model.Name</h1><p>@Model.Description</p>@foreach(var v in Model.Variants){<form asp-controller="Cart" asp-action="Add" method="post"><input type="hidden" name="id" value="@v.Id"><p>@v.Grams g — ₹@v.Price</p><label>Quantity<input name="quantity" type="number" min="1" max="99" value="1"></label><button disabled="@(v.Stock==0)">Add to cart</button></form>}</div></section>

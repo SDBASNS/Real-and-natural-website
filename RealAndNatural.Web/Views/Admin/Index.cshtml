@@ -1,0 +1,2 @@
+@model List<ProductVariant>
+<section class="wrap"><h1>Admin dashboard</h1><p>Orders: @ViewBag.Orders · Delivered order value: ₹@ViewBag.Revenue</p><a href="/Admin/Orders">Manage orders</a><h2>Inventory</h2>@foreach(var v in Model){<article><h3>@v.Product.Name — @v.Sku</h3><form asp-action="Stock" method="post"><input type="hidden" name="id" value="@v.Id"><label>Stock<input name="stock" type="number" min="0" value="@v.Stock"></label><label>Price<input name="price" type="number" min="1" step="0.01" value="@v.Price"></label><button>Save</button></form></article>}</section>

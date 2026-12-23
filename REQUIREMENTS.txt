@@ -1,0 +1,600 @@
+Project: Real & Natural – Premium Dry Fruits E-Commerce Website
+
+Act as a senior .NET software architect, full-stack developer, database architect, UI/UX designer, security engineer and QA engineer.
+
+Build a complete, production-ready e-commerce website named Real & Natural using ASP.NET Core .NET 8.
+
+Brand tagline: Taste the Purity, Feel the Health.
+
+Use the two attached reference images as the primary UI/UX design reference. Recreate their layout, typography, colors, spacing, navigation, product cards, banners and premium natural appearance as closely as possible.
+
+Do not create a generic Bootstrap website. Create a professionally designed, modern, premium dry fruits e-commerce platform.
+
+1. Technology Stack
+
+- ASP.NET Core MVC (.NET 8)
+- C#
+- Razor Views
+- Entity Framework Core 8
+- Microsoft SQL Server
+- ASP.NET Core Identity
+- Bootstrap 5
+- HTML5, CSS3 and JavaScript
+- Bootstrap Icons
+- LINQ
+- Dependency Injection
+- FluentValidation compatible with .NET 8
+- Serilog
+- Razorpay payment integration
+- xUnit for unit testing
+
+All NuGet packages must be compatible with .NET 8.
+
+Do not upgrade the project to .NET 9 or .NET 10.
+
+2. Solution Architecture
+
+Follow Clean Architecture principles with separation of responsibilities.
+
+Create the following projects:
+
+- RealAndNatural.Domain
+- RealAndNatural.Application
+- RealAndNatural.Infrastructure
+- RealAndNatural.Web
+- RealAndNatural.Tests
+
+Implement:
+
+- Domain entities
+- Service interfaces
+- Application services
+- Repository abstractions where useful
+- Dependency injection
+- DTOs
+- ViewModels
+- Entity Framework configurations
+- Centralized exception handling
+- Structured logging
+- Configuration management
+- Async/await programming
+- SOLID principles
+
+Avoid unnecessary architectural complexity.
+
+3. Brand Design System
+
+Use the following design system:
+
+- Primary color: #294B1D
+- Dark green: #1D3613
+- Secondary green: #65843A
+- Golden accent: #D4A74C
+- Cream background: #FAF7ED
+- White: #FFFFFF
+- Text color: #222222
+
+Typography:
+
+- Headings: Playfair Display or similar elegant serif font.
+- Body: Poppins or Inter.
+
+Design requirements:
+
+- Premium organic food brand appearance.
+- Natural wooden bowl product photography.
+- Elegant green and gold theme.
+- Consistent spacing and alignment.
+- Rounded product cards.
+- Subtle shadows.
+- Smooth hover animations.
+- Responsive layouts.
+- Mobile-first design.
+- Professional reusable UI components.
+- Accessible navigation and form controls.
+
+Do not use emojis as primary UI icons.
+
+4. Home Page
+
+Create a homepage matching the first reference image.
+
+Top Announcement Bar
+
+Display:
+
+- All India Delivery Available
+- Premium Quality
+- Fresh and Hygienically Packed
+- Customer support phone number
+
+Make all contact details configurable from the admin dashboard.
+
+Navigation Header
+
+Include:
+
+- Real & Natural logo
+- Home
+- About Us
+- Products dropdown
+- Why Us
+- Gallery
+- Blog
+- Contact Us
+- Search icon
+- Customer account icon
+- Shopping cart icon with live item count
+
+Implement sticky navigation and a responsive mobile hamburger menu.
+
+Hero Banner
+
+Create a premium full-width hero section.
+
+Left side:
+
+- Premium Quality
+- Large Raisins heading
+- Natural, Rich in Taste, Loaded with Nutrition
+- Short product description
+- Shop Now button
+- Order on WhatsApp button
+
+Right side:
+
+- High-quality golden raisins in a wooden bowl.
+- Wooden scoop and green leaves.
+- Natural cream and green background.
+
+Allow administrators to update hero banners.
+
+Trust Features
+
+Display:
+
+- All India Delivery
+- Natural Products
+- Premium Quality
+- Secure Packaging
+
+Only publish product quality claims that are verified by the business.
+
+Our Raisins Collection
+
+Create four initial product category cards:
+
+- Golden Raisins
+- Kishmish (Green)
+- Black Raisins
+- Mix Raisins
+
+Every card should contain:
+
+- Product image
+- Product name
+- Short description
+- Shop Now button
+- Hover animation
+
+Load all categories dynamically from the database.
+
+Why Choose Us
+
+Create a two-column section containing:
+- Product image or video on the left
+- Brand introduction on the right
+- Handpicked products
+- Hygienic packaging
+- Quality sourcing
+- Freshness
+
+Business Statistics
+
+Create configurable statistics for customers, products and delivery coverage.
+
+Do not display fabricated customer counts, ratings or sales statistics.
+
+Customer Testimonials
+
+Create testimonial cards containing:
+
+- Customer name
+- Location
+- Rating
+- Feedback
+- Profile image or initials
+
+Only show approved, genuine testimonials.
+
+WhatsApp Ordering Banner
+
+Create a premium call-to-action section:
+
+- Fast Delivery Across India
+- Order Now on WhatsApp
+- Product image
+- Configurable WhatsApp number
+
+Footer
+
+Create a professional dark green footer containing:
+
+- Company introduction
+- Quick links
+- Product categories
+- Customer support
+- Business address
+- Social media links
+- Newsletter subscription
+- Privacy Policy
+- Terms and Conditions
+- Shipping Policy
+- Return and Refund Policy
+- Copyright information
+
+5. Product Listing Page
+
+Recreate the second attached reference image.
+
+Include:
+
+- Breadcrumb navigation
+- Our Products banner
+- Raisins product photography
+- Trust features
+- Product count
+- Category sidebar
+- Product filters
+- Sorting dropdown
+- Responsive product grid
+
+Implement dynamic filters for:
+
+- Category
+- Product color
+- Product size
+- Package weight
+- Minimum and maximum price
+- Availability
+- Search keyword
+
+Implement sorting by:
+
+- Popularity
+- Price: Low to High
+- Price: High to Low
+- New Arrivals
+- Product Name
+- Customer Rating
+
+Implement server-side filtering, sorting and pagination using EF Core and LINQ.
+
+Product cards must contain:
+
+- Product image
+- Product name
+- Short description
+- MRP
+- Selling price
+- Package weight
+- Discount
+- Stock availability
+- Add to Cart
+- Wishlist
+- Product details link
+
+Support dynamic badges such as Best Seller, Popular and New Arrival based on actual product configuration or sales data.
+
+6. Initial Product Catalogue
+
+Seed the following sample products:
+
+Golden Raisins:
+
+- 250g – ₹220
+- 500g – ₹420
+
+Green Kishmish:
+
+- 250g – ₹210
+- 500g – ₹400
+
+Black Raisins:
+
+- 250g – ₹230
+- 500g – ₹440
+
+Mix Raisins:
+
+- 250g – ₹220
+- 500g – ₹420
+
+Treat these prices as editable sample data.
+
+The system must support future categories including:
+
+- Almonds
+- Cashews
+- Pistachios
+- Walnuts
+- Dates
+- Figs
+- Mixed Dry Fruits
+- Gift Hampers
+
+Do not hardcode product categories or prices in Razor Views.
+
+7. Product Details Page
+
+Include:
+
+- Multiple product images
+- Image zoom
+- Product description
+- Price and MRP
+- Discount percentage
+- Available package sizes
+- Quantity selector
+- Stock availability
+- Add to Cart
+- Buy Now
+- WhatsApp ordering
+- Ingredients
+- Nutritional information
+- Storage instructions
+- Shelf life
+- Country of origin
+- Customer reviews
+- Related products
+
+Support package sizes such as 100g, 250g, 500g, 1kg and bulk quantities.
+
+Each product variant must have an independent SKU, price and inventory quantity.
+
+8. Shopping Cart
+
+Implement:
+
+- Add products to cart
+- Update quantities
+- Remove products
+- Cart subtotal
+- Discounts
+- Shipping charges
+- Applicable taxes
+- Final total
+- Coupon codes
+- Continue shopping
+- Proceed to checkout
+
+Support guest users and authenticated customers.
+
+Persist guest shopping carts and merge them safely when a customer logs in.
+
+Always calculate prices and discounts on the server.
+
+9. Checkout and Payment
+
+Implement:
+
+- Customer details
+- Mobile number
+- Email address
+- Shipping address
+- Billing address
+- PIN code
+- State and city
+- Order summary
+- Shipping charges
+- Coupon application
+
+Payment methods:
+
+- Razorpay
+- UPI through supported payment gateway methods
+- Credit and debit cards
+- Net banking
+- Cash on Delivery
+
+Use Razorpay test mode during development.
+
+Implement server-side payment signature verification, webhook verification, duplicate-payment prevention and idempotent order processing.
+
+Never store card details.
+
+Support order confirmation and failure pages.
+
+10. Customer Account
+
+Implement:
+
+
+- Customer registration
+- Login and logout
+- Email verification
+- Forgot password
+- Reset password
+- Profile management
+- Saved addresses
+- Order history
+- Order details
+- Order tracking
+- Wishlist
+- Invoice download
+- Password change
+
+Use ASP.NET Core Identity.
+
+Support guest checkout without forcing customer registration.
+
+11. WhatsApp Integration
+
+Create a floating WhatsApp button across the website.
+
+Generate WhatsApp order messages dynamically containing:
+
+- Product name
+- Package weight
+- Quantity
+- Order total
+- Order reference, if available
+
+Open the configured business WhatsApp number using the official click-to-chat URL format.
+
+Do not hardcode the business phone number.
+
+12. Admin Dashboard
+
+Create a separate, secure Admin Area.
+
+Use a professional responsive dashboard layout with a sidebar, top navigation and reusable components.
+
+Dashboard metrics:
+
+- Total orders
+- Total customers
+- Total revenue
+- Pending orders
+- Completed orders
+- Low-stock products
+- Best-selling products
+- Monthly sales reports
+
+Admin modules:
+
+Product Management
+
+- Add, edit and archive products
+- Manage categories
+- Manage product variants
+- Upload multiple product images
+- Manage price and MRP
+- Manage product description
+- Manage inventory
+- Activate or deactivate products
+
+Order Management
+
+- View orders
+- Search and filter orders
+- Update order status
+- Generate invoices
+- Add shipping tracking numbers
+- Manage cancellations and refunds
+
+Order statuses:
+
+- Pending Payment
+- Confirmed
+- Processing
+- Packed
+- Shipped
+- Delivered
+- Cancelled
+- Refunded
+
+Other Management Modules
+
+- Customer management
+- Coupon management
+- Inventory management
+- Banner management
+- Testimonial moderation
+- Gallery management
+- Blog management
+- Newsletter subscriptions
+- Contact enquiries
+- Bulk order enquiries
+- Shipping configuration
+- Website settings
+- Business contact details
+- Social media configuration
+- Reports and analytics
+- Audit logs
+
+Implement role-based authorization for SuperAdmin, Admin and Customer.
+
+13. Database Design
+
+Create normalized database tables for:
+
+- Categories
+- Products
+- ProductVariants
+- ProductImages
+- InventoryTransactions
+- ShoppingCarts
+- ShoppingCartItems
+- Orders
+- OrderItems
+- Payments
+- PaymentEvents
+- Shipments
+- CustomerAddresses
+- Wishlists
+- Reviews
+- Coupons
+- CouponUsages
+- Banners
+- Testimonials
+- Blogs
+- GalleryImages
+- ContactEnquiries
+- BulkOrderEnquiries
+- NewsletterSubscriptions
+- WebsiteSettings
+- AuditLogs
+
+Use ASP.NET Core Identity tables for user management.
+
+Include appropriate:
+
+- Primary keys
+- Foreign keys
+- Unique constraints
+- Database indexes
+- Decimal precision for monetary values
+- CreatedAt and UpdatedAt fields
+- Inventory concurrency control
+- Soft delete where appropriate
+
+Store historical product names and prices in order items to preserve invoice accuracy.
+
+Create EF Core migrations and realistic sample seed data.
+
+14. Security Requirements
+
+Implement production-level security:
+
+- Authentication and authorization
+- Role-based access control
+- CSRF protection
+- XSS prevention
+- SQL injection prevention
+- Server-side input validation
+- Rate limiting
+- HTTPS redirection
+- Secure cookies
+- Account lockout
+- Strong password policy
+- Admin multi-factor authentication
+- Secure file upload validation
+- Content Security Policy
+- Security headers
+- Secure payment verification
+- Protection against unauthorized order access
+- Inventory overselling prevention
+- Audit logging
+
+Never hardcode passwords, API keys, payment credentials or connection strings containing secrets.
+
+Use .NET User Secrets for development and environment variables or Azure Key Vault in production.
+
+Do not create a publicly known default admin password.
+
+15. SEO and Performance
+
+Implement:
+- SEO-friendly product URLs
+- Dynamic meta titles

@@ -1,0 +1,2 @@
+@model List<Order>
+<section class="wrap"><h1>Orders</h1>@foreach(var o in Model){<article><h3>@o.Reference</h3><p>@o.Status · ₹@o.Total</p><form asp-action="Status" method="post"><input type="hidden" name="id" value="@o.Id"><select name="status"><option>Processing</option><option>Packed</option><option>Shipped</option><option>Delivered</option></select><button>Advance status</button></form></article>}</section>

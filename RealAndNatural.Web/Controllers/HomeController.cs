@@ -1,0 +1,4 @@
+using Microsoft.AspNetCore.Mvc; using Microsoft.EntityFrameworkCore; using RealAndNatural.Infrastructure; using RealAndNatural.Application;
+namespace RealAndNatural.Web.Controllers;
+public class HomeController(StoreDb db):Controller { public async Task<IActionResult> Index()=>View(await db.Categories.AsNoTracking().ToListAsync()); public IActionResult Error()=>Problem("An unexpected error occurred."); }
+public class ProductsController(StoreDb db,ICatalog catalog):Controller { public async Task<IActionResult> Index(string? search,int? category,string? color,int? grams,decimal? min,decimal? max,bool? inStock,string? sort,int page=1){ViewBag.Categories=await db.Categories.ToListAsync();return View(await catalog.SearchAsync(new(search,category,color,grams,min,max,inStock,sort,page)));} public async Task<IActionResult> Details(int id){var p=await db.Products.Include(x=>x.Variants).FirstOrDefaultAsync(x=>x.Id==id&&x.Active);return p==null?NotFound():View(p);} }

@@ -1,0 +1,11 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using RealAndNatural.Domain;
+using RealAndNatural.Application;
+namespace RealAndNatural.Infrastructure;
+public class StoreDb(DbContextOptions<StoreDb> options):IdentityDbContext<IdentityUser>(options) {
+ public DbSet<Category> Categories=>Set<Category>(); public DbSet<Product> Products=>Set<Product>(); public DbSet<ProductVariant> Variants=>Set<ProductVariant>(); public DbSet<CartItem> CartItems=>Set<CartItem>(); public DbSet<Order> Orders=>Set<Order>(); public DbSet<WebsiteSetting> Settings=>Set<WebsiteSetting>();
+ protected override void OnModelCreating(ModelBuilder b){base.OnModelCreating(b); b.Entity<ProductVariant>().HasIndex(x=>x.Sku).IsUnique(); b.Entity<CartItem>().HasIndex(x=>new{x.CartKey,x.VariantId}).IsUnique(); b.Entity<Order>().HasIndex(x=>x.Reference).IsUnique(); b.Entity<WebsiteSetting>().HasIndex(x=>x.Key).IsUnique(); foreach(var e in b.Model.GetEntityTypes()) foreach(var p in e.GetProperties()) if(p.ClrType==typeof(decimal)) p.SetPrecision(18); foreach(var e in b.Model.GetEntityTypes()) foreach(var p in e.GetProperties()) if(p.ClrType==typeof(decimal)) p.SetScale(2); }
+}
+public class Catalog(StoreDb db):ICatalog { public async Task<CatalogPage> SearchAsync(ProductFilter f){ var q=db.Variants.AsNoTracking().Include(x=>x.Product).ThenInclude(x=>x.Category).Where(x=>x.Product.Active); if(!string.IsNullOrWhiteSpace(f.Search))q=q.Where(x=>x.Product.Name.Contains(f.Search)); if(f.Category.HasValue)q=q.Where(x=>x.Product.CategoryId==f.Category); if(!string.IsNullOrWhiteSpace(f.Color))q=q.Where(x=>x.Product.Color==f.Color); if(f.Grams.HasValue)q=q.Where(x=>x.Grams==f.Grams); if(f.Min.HasValue)q=q.Where(x=>x.Price>=f.Min); if(f.Max.HasValue)q=q.Where(x=>x.Price<=f.Max); if(f.InStock==true)q=q.Where(x=>x.Stock>0); var total=await q.CountAsync(); var sorted=f.Sort switch {"price"=>q.OrderBy(x=>x.Price),"price-desc"=>q.OrderByDescending(x=>x.Price),"new"=>q.OrderByDescending(x=>x.Product.CreatedAt),_=>q.OrderBy(x=>x.Product.Name)}; var page=Math.Clamp(f.Page,1,100000); return new(await sorted.ThenBy(x=>x.Id).Skip((page-1)*12).Take(12).ToListAsync(),total,page); } }
